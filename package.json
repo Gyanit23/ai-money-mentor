@@ -1,0 +1,50 @@
+{
+  "name": "ai-money-mentor",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "ts-node packages/api-gateway/src/server.ts",
+    "test": "jest --runInBand",
+    "test:run": "jest --runInBand --passWithNoTests",
+    "build": "tsc --build",
+    "lint": "eslint packages/*/src/**/*.ts"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.0",
+    "fast-check": "^3.19.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.4",
+    "typescript": "^5.4.5"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/packages"
+    ],
+    "testMatch": [
+      "**/*.test.ts"
+    ],
+    "moduleNameMapper": {
+      "^@ai-money-mentor/types$": "<rootDir>/packages/types/src/index.ts",
+      "^@ai-money-mentor/profile-service$": "<rootDir>/packages/profile-service/src/index.ts",
+      "^@ai-money-mentor/health-score-service$": "<rootDir>/packages/health-score-service/src/index.ts",
+      "^@ai-money-mentor/fire-planner-service$": "<rootDir>/packages/fire-planner-service/src/index.ts",
+      "^@ai-money-mentor/life-event-advisor-service$": "<rootDir>/packages/life-event-advisor-service/src/index.ts",
+      "^@ai-money-mentor/tax-wizard-service$": "<rootDir>/packages/tax-wizard-service/src/index.ts",
+      "^@ai-money-mentor/couples-planner-service$": "<rootDir>/packages/couples-planner-service/src/index.ts",
+      "^@ai-money-mentor/portfolio-xray-service$": "<rootDir>/packages/portfolio-xray-service/src/index.ts",
+      "^@ai-money-mentor/parser-service$": "<rootDir>/packages/parser-service/src/index.ts",
+      "^@ai-money-mentor/pretty-printer-service$": "<rootDir>/packages/pretty-printer-service/src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@types/express": "^5.0.6",
+    "express": "^5.2.1",
+    "ts-node": "^10.9.2"
+  }
+}

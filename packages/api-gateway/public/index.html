@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Money Mentor</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>💰 AI Money Mentor</h1>
+      <span>Your personal finance advisor — powered by AI</span>
+    </div>
+  </header>
+  <div class="container">
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('onboarding',this)">Onboarding</div>
+      <div class="tab" onclick="showTab('health-score',this)">Money Health Score</div>
+      <div class="tab" onclick="showTab('fire',this)">FIRE Planner</div>
+      <div class="tab" onclick="showTab('tax',this)">Tax Wizard</div>
+      <div class="tab" onclick="showTab('life-event',this)">Life Event</div>
+      <div class="tab" onclick="showTab('portfolio',this)">Portfolio X-Ray</div>
+      <div class="tab" onclick="showTab('couples',this)">Couple's Planner</div>
+    </div>
+
+    <!-- Onboarding -->
+    <div id="onboarding" class="section active">
+      <div class="card">
+        <h2>Create Your Financial Profile</h2>
+        <label for="age">Age</label><input type="number" id="age" placeholder="e.g. 30"/>
+        <label for="income">Monthly Income (₹)</label><input type="number" id="income" placeholder="e.g. 100000"/>
+        <label for="expenses">Monthly Expenses (₹)</label><input type="number" id="expenses" placeholder="e.g. 50000"/>
+        <label for="investments">Existing Investments (₹)</label><input type="number" id="investments" placeholder="e.g. 500000"/>
+        <label for="savings">Liquid Savings (₹)</label><input type="number" id="savings" placeholder="e.g. 150000"/>
+        <label for="life-ins">Life Insurance Cover (₹)</label><input type="number" id="life-ins" placeholder="e.g. 10000000"/>
+        <label for="health-ins">Health Insurance Cover (₹)</label><input type="number" id="health-ins" placeholder="e.g. 500000"/>
+        <label for="goal-name">Goal Name</label><input type="text" id="goal-name" placeholder="e.g. Retirement"/>
+        <label for="goal-amount">Goal Target Amount (₹)</label><input type="number" id="goal-amount" placeholder="e.g. 10000000"/>
+        <label for="goal-year">Goal Target Year</label><input type="number" id="goal-year" placeholder="e.g. 2050"/>
+        <label for="risk">Risk Profile</label>
+        <select id="risk" title="Risk Profile" aria-label="Risk Profile">
+          <option value="moderate">Moderate</option>
+          <option value="conservative">Conservative</option>
+          <option value="aggressive">Aggressive</option>
+        </select>
+        <button type="button" onclick="createProfile()">Create Profile</button>
+        <div id="userId-display"></div>
+        <div class="result" id="profile-result"></div>
+      </div>
+    </div>
+
+    <!-- Health Score -->
+    <div id="health-score" class="section">
+      <div class="card">
+        <h2>Money Health Score</h2>
+        <p class="hint">Create a profile first.</p>
+        <button type="button" onclick="getHealthScore()">Get My Score</button>
+        <div id="hs-out" class="hidden">
+          <div id="hs-overall"></div>
+          <div class="chart-wrap"><canvas id="hsRadar"></canvas></div>
+          <div id="hs-recs"></div>
+        </div>
+        <div class="result" id="health-result"></div>
+      </div>
+    </div>
+
+    <!-- FIRE Planner -->
+    <div id="fire" class="section">
+      <div class="card">
+        <h2>FIRE Path Planner</h2>
+        <p class="hint">Create a profile first.</p>
+        <button type="button" onclick="getFireRoadmap()">Generate Roadmap</button>
+        <div id="fire-out" class="hidden">
+          <div id="fire-summary"></div>
+          <div class="chart-wrap"><canvas id="fireEquity"></canvas></div>
+          <div class="chart-wrap"><canvas id="fireSip"></canvas></div>
+        </div>
+        <div class="result" id="fire-result"></div>
+      </div>
+    </div>
+
+    <!-- Tax Wizard -->
+    <div id="tax" class="section">
+      <div class="card">
+        <h2>Tax Wizard</h2>
+        <label for="tax-basic">Basic Salary (Annual ₹)</label><input type="number" id="tax-basic" placeholder="e.g. 600000"/>
+        <label for="tax-hra">HRA (Annual ₹)</label><input type="number" id="tax-hra" placeholder="e.g. 120000"/>
+        <label for="tax-special">Special Allowance (Annual ₹)</label><input type="number" id="tax-special" placeholder="e.g. 60000"/>
+        <label for="tax-other">Other Allowances (Annual ₹)</label><input type="number" id="tax-other" placeholder="e.g. 24000"/>
+        <label for="tax-fy">Financial Year</label><input type="text" id="tax-fy" value="2024-25"/>
+        <button type="button" onclick="analyzeTax()">Analyze Tax</button>
+        <div id="tax-out" class="hidden">
+          <div class="chart-wrap"><canvas id="taxBar"></canvas></div>
+          <div id="tax-deductions"></div>
+        </div>
+        <div class="result" id="tax-result"></div>
+      </div>
+    </div>
+
+    <!-- Life Event -->
+    <div id="life-event" class="section">
+      <div class="card">
+        <h2>Life Event Financial Advisor</h2>
+        <p class="hint">Create a profile first.</p>
+        <label for="event-type">Event Type</label>
+        <select id="event-type" title="Event Type" aria-label="Event Type" onchange="updateEventFields()">
+          <option value="bonus">Salary Bonus</option>
+          <option value="inheritance">Inheritance</option>
+          <option value="marriage">Marriage</option>
+          <option value="new_baby">New Baby</option>
+        </select>
+        <div id="event-fields">
+          <label for="event-val1">Bonus Amount (₹)</label>
+          <input type="number" id="event-val1" placeholder="e.g. 200000"/>
+        </div>
+        <button type="button" onclick="getLifeEventPlan()">Get Action Plan</button>
+        <div id="event-out" class="hidden">
+          <div class="chart-wrap"><canvas id="eventBar"></canvas></div>
+          <div id="event-actions"></div>
+        </div>
+        <div class="result" id="event-result"></div>
+      </div>
+    </div>
+
+    <!-- Portfolio X-Ray -->
+    <div id="portfolio" class="section">
+      <div class="card">
+        <h2>MF Portfolio X-Ray</h2>
+        <label for="portfolio-text">Paste CAMS/KFintech Statement</label>
+        <textarea id="portfolio-text" rows="8" placeholder="statementType: CAMS&#10;generatedAt: 2024-03-01&#10;holding:HDFC Top 100 Fund:INF179K01VQ8:150:520.45:78067&#10;holding:ICICI Pru Bluechip Fund:INF109K01Z13:200:85.30:17060&#10;transaction:HDFC Top 100 Fund:INF179K01VQ8:2021-06-01:purchase:100:350.00:35000&#10;transaction:ICICI Pru Bluechip Fund:INF109K01Z13:2021-08-01:purchase:200:70.00:14000"></textarea>
+        <button type="button" onclick="analyzePortfolio()">Analyze Portfolio</button>
+        <div id="pf-out" class="hidden">
+          <div class="chart-wrap"><canvas id="pfPie"></canvas></div>
+          <div class="chart-wrap"><canvas id="pfXirr"></canvas></div>
+          <div id="pf-summary"></div>
+        </div>
+        <div class="result" id="portfolio-result"></div>
+      </div>
+    </div>
+
+    <!-- Couple's Money Planner -->
+    <div id="couples" class="section">
+      <div class="card">
+        <h2>Couple's Money Planner</h2>
+        <p class="hint">India's first AI-powered joint financial planning tool.</p>
+
+        <div class="couples-grid">
+          <div>
+            <h3 class="partner-title">Partner 1</h3>
+            <label for="p1-age">Age</label><input type="number" id="p1-age" placeholder="e.g. 30"/>
+            <label for="p1-income">Monthly Income (₹)</label><input type="number" id="p1-income" placeholder="e.g. 100000"/>
+            <label for="p1-expenses">Monthly Expenses (₹)</label><input type="number" id="p1-expenses" placeholder="e.g. 50000"/>
+            <label for="p1-investments">Existing Investments (₹)</label><input type="number" id="p1-investments" placeholder="e.g. 500000"/>
+            <label for="p1-savings">Liquid Savings (₹)</label><input type="number" id="p1-savings" placeholder="e.g. 150000"/>
+          </div>
+          <div>
+            <h3 class="partner-title">Partner 2</h3>
+            <label for="p2-age">Age</label><input type="number" id="p2-age" placeholder="e.g. 28"/>
+            <label for="p2-income">Monthly Income (₹)</label><input type="number" id="p2-income" placeholder="e.g. 80000"/>
+            <label for="p2-expenses">Monthly Expenses (₹)</label><input type="number" id="p2-expenses" placeholder="e.g. 40000"/>
+            <label for="p2-investments">Existing Investments (₹)</label><input type="number" id="p2-investments" placeholder="e.g. 300000"/>
+            <label for="p2-savings">Liquid Savings (₹)</label><input type="number" id="p2-savings" placeholder="e.g. 100000"/>
+          </div>
+        </div>
+
+        <button type="button" onclick="analyzeCouples()">Analyze Joint Plan</button>
+        <div id="couples-out" class="hidden">
+          <div class="chart-wrap"><canvas id="couplesBar"></canvas></div>
+          <div id="couples-summary"></div>
+        </div>
+        <div class="result" id="couples-result"></div>
+      </div>
+    </div>
+
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

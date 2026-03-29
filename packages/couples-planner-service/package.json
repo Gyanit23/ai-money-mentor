@@ -1,0 +1,21 @@
+{
+  "name": "@ai-money-mentor/couples-planner-service",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "jest --runInBand --passWithNoTests",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@ai-money-mentor/types": "*",
+    "@ai-money-mentor/profile-service": "*"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.0",
+    "fast-check": "^3.19.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.4",
+    "typescript": "^5.4.5"
+  }
+}
